@@ -35,9 +35,7 @@
       defaultSSLHostConfigName="@@hostname@@"
       protocol="org.apache.coyote.http11.Http11NioProtocol"
       maxThreads="150">
-      <SSLHostConfig hostName="@@hostname@@"
-        protocols="TLSv1.2"
-        sslProtocol="TLS">
+      <SSLHostConfig hostName="@@hostname@@" protocols="TLSv1.2+TLSv1.3" sslProtocol="TLS">
         <Certificate
           certificateKeystoreFile="/usr/local/tomcat/ssl/loginbuddy.p12"
           certificateKeystorePassword="@@sslpwd@@"

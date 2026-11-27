@@ -8,12 +8,12 @@
     <parent>
         <groupId>net.loginbuddy</groupId>
         <artifactId>samples</artifactId>
-        <version>1.0.0</version>
+        <version>2.0.0</version>
     </parent>
 
     <!-- demoserver -->
     <artifactId>demoserver</artifactId>
-    <version>1.0.0</version>
+    <version>2.0.0</version>
     <packaging>war</packaging>
 
 </project>

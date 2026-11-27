@@ -47,24 +47,18 @@ fi
 #printf "importing demosetup.crt as trusted cert\n"
 #keytool -importcert -alias loginbuddy -file /usr/local/tomcat/ssl/demosetup.crt -storepass changeit -keystore $JAVA_HOME/lib/security/cacerts -trustcacerts -noprompt
 
-# Find the policy file that contains socket permissions and add them to the default catalina.policy file
-# default is located here: /usr/local/tomcat/conf/catalina.policy
-#
-cat /usr/local/tomcat/webapps/ROOT/WEB-INF/classes/permissions.policy >> /usr/local/tomcat/conf/catalina.policy
-
 # Check if hazelcast is used. In that case, add required permissions
 #
 if [ -z "$HAZELCAST" ]
 then
   printf "Using local cache.\n"
 else
-  printf "Attempting to use remote cache with Hazelcast. Adding required permissions\n"
-  cat /usr/local/tomcat/webapps/ROOT/WEB-INF/classes/hazelcastPermissions.policy >> /usr/local/tomcat/conf/catalina.policy
+  printf "Attempting to use remote cache with Hazelcast\n"
 fi
 
 # specifying that 'none' is invalid for JWT signature algorithms
 #
-export CATALINA_OPTS="${SYSTEM_PROPS} -Dorg.jose4j.jws.default-allow-none=false"
+export CATALINA_OPTS="${SYSTEM_PROPS} -Dorg.jose4j.jws.default-allow-none=false -Djdk.tls.namedGroups=X25519MLKEM768,x25519,secp256r1"
 
 # replace @@variable@@ in server.xml with the real values
 #
@@ -79,4 +73,4 @@ unset UUID=
 
 # run the original tomcat entry point command as specified in tomcat's Dockerfile
 #
-sh /usr/local/tomcat/bin/catalina.sh run -security
+sh /usr/local/tomcat/bin/catalina.sh run
